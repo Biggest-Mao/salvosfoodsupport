@@ -1,0 +1,9 @@
+{
+  "name": "registration-form",
+  "version": "1.0.0",
+  "description": "Multi-step registration form with SQLite backend and Telegram admin notifications",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

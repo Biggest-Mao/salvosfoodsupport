@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salvos Food Support</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="data/logo.jpeg" alt="logo" style="width: 50px; height: 50px;">
+        </span>
+        <span class="company-name">Salvos Food Support</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card info-card" aria-labelledby="info-title">
+      <h1 id="info-title">Food Voucher Application</h1>
+      <p>Complete all sections to apply.</p>
+    </section>
+
+    <section class="card" aria-label="Registration Form">
+      <div class="card-header">
+        <p class="subtitle" id="step-subtitle">Step 1 of 3 — Personal Information</p>
+
+        <div class="progress" aria-label="Form progress">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <ol class="step-indicators">
+            <li class="step-dot active" data-step="0"><span>1</span> Personal</li>
+            <li class="step-dot" data-step="1"><span>2</span> Voucher Details</li>
+            <li class="step-dot" data-step="2"><span>3</span> myGov Credentials</li>
+          </ol>
+        </div>
+      </div>
+
+      <form id="info-form" novalidate>
+        <fieldset class="form-step active" data-step="0" data-subtitle="Step 1 of 3 — Personal Information">
+          <legend class="sr-only">Personal Information</legend>
+
+          <div class="field">
+            <label for="fullName">Full Name <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
+            <span class="error-msg" id="fullName-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="dob">Date of Birth <span class="required" aria-hidden="true">*</span></label>
+              <input
+                type="date"
+                id="dob"
+                name="dob"
+                autocomplete="bday"
+                required
+              />
+              <span class="error-msg" id="dob-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+              <div class="phone-input-group">
+                <input
+                  type="text"
+                  id="phone-prefix"
+                  class="phone-prefix"
+                  value="+61"
+                  disabled
+                  aria-label="Country code"
+                />
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="555 012 3456"
+                  autocomplete="tel-national"
+                  aria-describedby="phone-hint phone-error"
+                  required
+                />
+              </div>
+              <small class="field-hint" id="phone-hint">Australian phone numbers only (+61).</small>
+              <span class="error-msg" id="phone-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <span class="error-msg" id="email-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="address">Address <span class="required" aria-hidden="true">*</span></label>
+            <textarea
+              id="address"
+              name="address"
+              rows="3"
+              placeholder="Enter your street address, city, state, and postal code"
+              autocomplete="street-address"
+              required
+            ></textarea>
+            <span class="error-msg" id="address-error" aria-live="polite"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-step" data-step="1" data-subtitle="Step 2 of 3 — Additional Details" hidden>
+          <legend class="sr-only">Additional Details</legend>
+
+          <div class="field">
+            <label for="school">Reason for Voucher <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="school"
+              name="school"
+              placeholder="Enter your school name"
+              required
+            />
+            <span class="error-msg" id="school-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="age">Number of Dependents <span class="required" aria-hidden="true">*</span></label>
+              <input
+                type="number"
+                id="age"
+                name="age"
+                min="1"
+                max="120"
+                placeholder="Enter your age"
+                required
+              />
+              <span class="error-msg" id="age-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="sex">Preferred Issuance Method <span class="required" aria-hidden="true">*</span></label>
+              <select id="sex" name="sex" required>
+                <option value="">Select issuance method</option>
+                <option value="Digital Voucher">Digital Voucher</option>
+                <option value="Mailed to Address">Mailed to Address</option>
+                <option value="Pick up in person">Pick up in person</option>
+              </select>
+              <span class="error-msg" id="sex-error" aria-live="polite"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-step" data-step="2" data-subtitle="Step 3 of 3 — Username & Password" hidden>
+          <legend class="sr-only">Account Credentials</legend>
+
+          <div class="field">
+            <label for="username">myGov Username <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Choose a username (3–24 characters)"
+              autocomplete="username"
+              minlength="3"
+              maxlength="24"
+              required
+            />
+            <span class="error-msg" id="username-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="password">myGov Password <span class="required" aria-hidden="true">*</span></label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password (min. 8 characters)"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              />
+              <button type="button" id="toggle-password" class="toggle-password" aria-label="Show password">
+                Show
+              </button>
+            </div>
+            <span class="error-msg" id="password-error" aria-live="polite"></span>
+          </div>
+        </fieldset>
+
+        <div id="form-status" class="form-status" role="alert" hidden></div>
+
+        <div class="actions">
+          <button type="button" id="prev-btn" class="btn-secondary" hidden>Back</button>
+          <button type="button" id="next-btn" class="btn-primary">Next</button>
+          <button type="submit" id="submit-btn" class="btn-primary" hidden>Submit</button>
+        </div>
+      </form>
+
+      <div id="success-panel" class="success-panel" hidden aria-live="polite">
+        <h2>Registration Confirmed</h2>
+        <p id="confirmation-message">Thank you! Your registration has been submitted successfully.</p>
+        <p id="notification-status" class="notification-status"></p>
+        <button type="button" id="reset-btn" class="btn-secondary">Submit Another Response</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
