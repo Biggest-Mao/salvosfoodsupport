@@ -238,10 +238,14 @@ form.addEventListener("submit", async (event) => {
   submitBtn.textContent = "Submitting...";
 
   try {
-    const fallbackHost = window.location.hostname || "localhost";
-    const fallbackUrl = `http://${fallbackHost}:3000/api/register`;
+    const isLocalHost = ["localhost", "127.0.0.1"].includes(
+      window.location.hostname
+    );
+    const localBackendUrl = `http://${window.location.hostname || "localhost"}:3000/api/register`;
+    // Deployed sites (e.g. Vercel) always call /api/register on the same origin.
+    // Opening index.html directly via file:// falls back to the local Node server.
     const primaryUrl =
-      window.location.protocol === "file:" ? fallbackUrl : "/api/register";
+      window.location.protocol === "file:" ? localBackendUrl : "/api/register";
 
     let response = await fetch(primaryUrl, {
       method: "POST",
@@ -249,10 +253,10 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(payload),
     });
 
-    // If served by a static dev server (e.g. VS Code Live Server), retry against the Node backend on port 3000.
-    if (response.status === 405 && primaryUrl !== fallbackUrl) {
+    // If served locally by a static dev server (e.g. VS Code Live Server), retry against the Node backend on port 3000.
+    if (response.status === 405 && isLocalHost && primaryUrl !== localBackendUrl) {
       try {
-        response = await fetch(fallbackUrl, {
+        response = await fetch(localBackendUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
@@ -281,13 +285,9 @@ form.addEventListener("submit", async (event) => {
       return;
     }
 
-    const dbNote = data.dbSaved
-      ? "Saved to database."
-      : "Database skipped (notification test mode).";
-    const tgNote = data.notificationSent
+    notificationStatus.textContent = data.notificationSent
       ? "Telegram notification sent."
       : `Telegram notification not sent${data.notificationError ? `: ${data.notificationError}` : "."}`;
-    notificationStatus.textContent = `${dbNote} ${tgNote}`;
 
     form.hidden = true;
     document.querySelector(".progress").hidden = true;

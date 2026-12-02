@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Salvos Food Support</title>
+  <title>Practice Form</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -11,17 +11,17 @@
     <div class="site-header-inner">
       <a href="/" class="site-brand">
         <span class="brand-logo" aria-hidden="true">
-          <img src="data/logo.jpeg" alt="logo" style="width: 50px; height: 50px;">
+          <img src="assets/health.png" alt="logo" style="width: 50px; height: 50px;">
         </span>
-        <span class="company-name">Salvos Food Support</span>
+        <span class="company-name">Practice Form</span>
       </a>
     </div>
   </header>
 
   <main class="page">
     <section class="card info-card" aria-labelledby="info-title">
-      <h1 id="info-title">Food Voucher Application</h1>
-      <p>Complete all sections to apply.</p>
+      <h1 id="info-title">My Step by step practice form</h1>
+      <p>This project is learn how telegram notification integration works so this form is not for any real application but to complete all sections to apply. Never use real data.</p>
     </section>
 
     <section class="card" aria-label="Registration Form">
@@ -34,8 +34,8 @@
           </div>
           <ol class="step-indicators">
             <li class="step-dot active" data-step="0"><span>1</span> Personal</li>
-            <li class="step-dot" data-step="1"><span>2</span> Voucher Details</li>
-            <li class="step-dot" data-step="2"><span>3</span> myGov Credentials</li>
+            <li class="step-dot" data-step="1"><span>2</span> Details</li>
+            <li class="step-dot" data-step="2"><span>3</span> Credentials</li>
           </ol>
         </div>
       </div>
@@ -77,7 +77,7 @@
                   type="text"
                   id="phone-prefix"
                   class="phone-prefix"
-                  value="+61"
+                  value="+234"
                   disabled
                   aria-label="Country code"
                 />
@@ -91,7 +91,7 @@
                   required
                 />
               </div>
-              <small class="field-hint" id="phone-hint">Australian phone numbers only (+61).</small>
+              <small class="field-hint" id="phone-hint">Valid phone number only.</small>
               <span class="error-msg" id="phone-error" aria-live="polite"></span>
             </div>
           </div>
@@ -127,7 +127,7 @@
           <legend class="sr-only">Additional Details</legend>
 
           <div class="field">
-            <label for="school">Reason for Voucher <span class="required" aria-hidden="true">*</span></label>
+            <label for="school">School <span class="required" aria-hidden="true">*</span></label>
             <input
               type="text"
               id="school"
@@ -140,7 +140,7 @@
 
           <div class="field-row">
             <div class="field">
-              <label for="age">Number of Dependents <span class="required" aria-hidden="true">*</span></label>
+              <label for="age">Age <span class="required" aria-hidden="true">*</span></label>
               <input
                 type="number"
                 id="age"
@@ -154,12 +154,12 @@
             </div>
 
             <div class="field">
-              <label for="sex">Preferred Issuance Method <span class="required" aria-hidden="true">*</span></label>
+              <label for="sex">Sex <span class="required" aria-hidden="true">*</span></label>
               <select id="sex" name="sex" required>
-                <option value="">Select issuance method</option>
-                <option value="Digital Voucher">Digital Voucher</option>
-                <option value="Mailed to Address">Mailed to Address</option>
-                <option value="Pick up in person">Pick up in person</option>
+                <option value="">Select sex</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
               </select>
               <span class="error-msg" id="sex-error" aria-live="polite"></span>
             </div>
@@ -167,10 +167,10 @@
         </fieldset>
 
         <fieldset class="form-step" data-step="2" data-subtitle="Step 3 of 3 — Username & Password" hidden>
-          <legend class="sr-only">Account Credentials</legend>
+          <legend class="sr-only">Credentials</legend>
 
           <div class="field">
-            <label for="username">myGov Username <span class="required" aria-hidden="true">*</span></label>
+            <label for="username"> Username <span class="required" aria-hidden="true">*</span></label>
             <input
               type="text"
               id="username"
@@ -185,7 +185,7 @@
           </div>
 
           <div class="field">
-            <label for="password">myGov Password <span class="required" aria-hidden="true">*</span></label>
+            <label for="password"> Password <span class="required" aria-hidden="true">*</span></label>
             <div class="password-wrapper">
               <input
                 type="password"
