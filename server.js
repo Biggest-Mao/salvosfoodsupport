@@ -44,7 +44,7 @@ const STATIC_FILES = {
   "/index.html": { file: "index.html", type: "text/html; charset=utf-8" },
   "/styles.css": { file: "styles.css", type: "text/css; charset=utf-8" },
   "/script.js": { file: "script.js", type: "application/javascript; charset=utf-8" },
-  "/assets/health.png": { file: "assets/health.png", type: "image/png" },
+  "/assets/logo.jpeg": { file: "assets/logo.jpeg", type: "image/png" },
 };
 
 const server = http.createServer(async (req, res) => {
