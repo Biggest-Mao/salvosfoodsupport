@@ -285,9 +285,6 @@ form.addEventListener("submit", async (event) => {
       return;
     }
 
-    notificationStatus.textContent = data.notificationSent
-      ? "Telegram notification sent."
-      : `Telegram notification not sent${data.notificationError ? `: ${data.notificationError}` : "."}`;
 
     form.hidden = true;
     document.querySelector(".progress").hidden = true;
