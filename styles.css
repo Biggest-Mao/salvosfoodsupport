@@ -395,8 +395,8 @@ button {
 }
 
 .success-panel {
-  background: var(--success-bg);
-  border: 1px solid var(--success-border);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   border-radius: var(--radius);
   padding: 1.25rem;
 }
@@ -404,7 +404,7 @@ button {
 .success-panel h2 {
   margin: 0 0 0.35rem;
   font-size: 1.2rem;
-  color: var(--success);
+  color: var(--accent);
 }
 
 .success-panel p {
@@ -428,4 +428,28 @@ button {
     grid-template-columns: 1fr;
     gap: 0;
   }
+}
+
+
+/* Checkbox */
+.confirm-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.confirm-row input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+}
+
+.confirm-row label {
+  cursor: pointer;
+  line-height: 1.4;
 }
