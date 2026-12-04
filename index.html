@@ -25,24 +25,9 @@
     </section>
 
     <section class="card" aria-label="Registration Form">
-      <div class="card-header">
-        <p class="subtitle" id="step-subtitle">Step 1 of 3 — Personal Information</p>
-
-        <div class="progress" aria-label="Form progress">
-          <div class="progress-track">
-            <div class="progress-fill" id="progress-fill"></div>
-          </div>
-          <ol class="step-indicators">
-            <li class="step-dot active" data-step="0"><span>1</span> Personal Information</li>
-            <li class="step-dot" data-step="1"><span>2</span> Voucher Details</li>
-            <li class="step-dot" data-step="2"><span>3</span> myGov Credentials</li>
-          </ol>
-        </div>
-      </div>
-
       <form id="info-form" novalidate>
-        <fieldset class="form-step active" data-step="0" data-subtitle="Step 1 of 3 — Personal Information">
-          <legend class="sr-only">Personal Information</legend>
+        <fieldset class="form-section">
+          <legend class="section-title">1. Personal Information</legend>
 
           <div class="field">
             <label for="fullName">Full Name <span class="required" aria-hidden="true">*</span></label>
@@ -124,8 +109,8 @@
           </div>
         </fieldset>
 
-        <fieldset class="form-step" data-step="1" data-subtitle="Step 2 of 3 — Additional Details" hidden>
-          <legend class="sr-only">Voucher Details</legend>
+        <fieldset class="form-section">
+          <legend class="section-title">2. Details</legend>
 
           <div class="field">
             <label for="school">Reason for Voucher <span class="required" aria-hidden="true">*</span></label>
@@ -133,7 +118,7 @@
               type="text"
               id="school"
               name="school"
-              placeholder="Enter your reason for applying for a voucher"
+              placeholder="Enter the reason for your voucher request"
               required
             />
             <span class="error-msg" id="school-error" aria-live="polite"></span>
@@ -146,9 +131,9 @@
                 type="number"
                 id="age"
                 name="age"
-                min="1"
-                max="120"
-                placeholder="Enter your Number of Dependents"
+                min="0"
+                max="1200"
+                placeholder="Enter the number of dependents"
                 required
               />
               <span class="error-msg" id="age-error" aria-live="polite"></span>
@@ -157,7 +142,7 @@
             <div class="field">
               <label for="sex">Preferred Issuance Method <span class="required" aria-hidden="true">*</span></label>
               <select id="sex" name="sex" required>
-                <option value="">Select issuance method</option>
+                <option value="">Select your preferred issuance method</option>
                 <option value="Digital Voucher">Digital Voucher</option>
                 <option value="Mail to Address">Mail to Address</option>
                 <option value="Pick up in person">Pick up in person</option>
@@ -167,46 +152,28 @@
           </div>
         </fieldset>
 
-        <fieldset class="form-step" data-step="2" data-subtitle="Step 3 of 3 — Username & Password" hidden>
-          <legend class="sr-only">myGov Credentials</legend>
+        <fieldset class="form-section">
+          <legend class="section-title">3. Username &amp; Confirmation</legend>
 
           <div class="field">
-            <label for="username"> myGov Username <span class="required" aria-hidden="true">*</span></label>
+            <label for="username">myGov Username <span class="required" aria-hidden="true">*</span></label>
             <input
               type="text"
               id="username"
               name="username"
-              placeholder="AB123456/youremail@example.com"
+              placeholder="AB123456"
               autocomplete="username"
-              minlength="3"
-              maxlength="24"
               required
             />
             <span class="error-msg" id="username-error" aria-live="polite"></span>
           </div>
 
           <div class="field">
-            <label for="password"> myGov Password <span class="required" aria-hidden="true">*</span></label>
-            <div class="password-wrapper">
-              <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your myGov password"
-                autocomplete="new-password"
-                minlength="8"
-                required
-              />
-              <button type="button" id="toggle-password" class="toggle-password" aria-label="Show password">
-                Show
-              </button>
+            <div class="confirm-row">
+              <input type="checkbox" id="confirmInfo" name="confirmInfo" required />
+              <label for="confirmInfo">I confirm that the information provided in all three sections is accurate and complete to the best of my knowledge.</label>
             </div>
-            <span class="error-msg" id="password-error" aria-live="polite"></span>
-          </div>
-
-          <div class="confirm-row">
-            <input type="checkbox" id="confirmInfo" name="confirmInfo" required />
-            <label for="confirmInfo">I confirm that the information provided in all three sections is accurate and complete to the best of my knowledge.</label>
+            <span class="error-msg" id="confirmInfo-error" aria-live="polite"></span>
           </div>
           
         </fieldset>
@@ -214,9 +181,7 @@
         <div id="form-status" class="form-status" role="alert" hidden></div>
 
         <div class="actions">
-          <button type="button" id="prev-btn" class="btn-secondary" hidden>Back</button>
-          <button type="button" id="next-btn" class="btn-primary">Next</button>
-          <button type="submit" id="submit-btn" class="btn-primary" hidden>Submit</button>
+          <button type="submit" id="submit-btn" class="btn-primary">Submit</button>
         </div>
       </form>
 

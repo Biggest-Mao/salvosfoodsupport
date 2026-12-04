@@ -1,34 +1,58 @@
 const form = document.getElementById("info-form");
-const steps = Array.from(document.querySelectorAll(".form-step"));
-const stepDots = Array.from(document.querySelectorAll(".step-dot"));
-const progressFill = document.getElementById("progress-fill");
-const stepSubtitle = document.getElementById("step-subtitle");
-const prevBtn = document.getElementById("prev-btn");
-const nextBtn = document.getElementById("next-btn");
 const submitBtn = document.getElementById("submit-btn");
 const formStatus = document.getElementById("form-status");
 const successPanel = document.getElementById("success-panel");
-const notificationStatus = document.getElementById("notification-status");
 const resetBtn = document.getElementById("reset-btn");
-const togglePasswordBtn = document.getElementById("toggle-password");
-const passwordInput = document.getElementById("password");
 
-let currentStep = 0;
+/**
+ * Parse DD/MM/YYYY (or YYYY-MM-DD) into a local midnight Date.
+ * Returns null if the string is malformed or not a real calendar date.
+ */
+function parseDateOfBirth(value) {
+  const trimmed = value.trim();
+  let year;
+  let month;
+  let day;
+
+  const dmyMatch = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(trimmed);
+  const ymdMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+
+  if (dmyMatch) {
+    day = Number(dmyMatch[1]);
+    month = Number(dmyMatch[2]);
+    year = Number(dmyMatch[3]);
+  } else if (ymdMatch) {
+    year = Number(ymdMatch[1]);
+    month = Number(ymdMatch[2]);
+    day = Number(ymdMatch[3]);
+  } else {
+    return null;
+  }
+
+  const date = new Date(year, month - 1, day);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+  return date;
+}
 
 const fields = [
   {
     id: "fullName",
     label: "Full Name",
-    step: 0,
     validate: (value) => (value.trim().length >= 2 ? "" : "Please enter your full name."),
   },
   {
     id: "dob",
     label: "Date of Birth",
-    step: 0,
     validate: (value) => {
-      if (!value) return "Please select your date of birth.";
-      const selected = new Date(value + "T00:00:00");
+      if (!value.trim()) return "Please enter your date of birth (DD/MM/YYYY).";
+      const selected = parseDateOfBirth(value);
+      if (!selected) return "Please enter a valid date in DD/MM/YYYY format.";
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       if (selected > today) return "Date of birth cannot be in the future.";
@@ -38,7 +62,6 @@ const fields = [
   {
     id: "phone",
     label: "Phone Number",
-    step: 0,
     validate: (value) => {
       const trimmed = value.trim();
       if (!trimmed) {
@@ -56,7 +79,6 @@ const fields = [
   {
     id: "email",
     label: "Email",
-    step: 0,
     validate: (value) => {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
         return "Please enter a valid email address.";
@@ -67,23 +89,20 @@ const fields = [
   {
     id: "address",
     label: "Address",
-    step: 0,
     validate: (value) => (value.trim().length >= 5 ? "" : "Please enter your full address."),
   },
   {
     id: "school",
     label: "School",
-    step: 1,
     validate: (value) => (value.trim().length >= 2 ? "" : "Please enter your Reason for Voucher."),
   },
   {
     id: "age",
     label: "Age",
-    step: 1,
     validate: (value) => {
       const age = Number(value);
       if (!value || !Number.isInteger(age) || age < 0 || age > 1200) {
-        return "Please enter Number of Dependents.";
+        return "Please enter Number of Dependents";
       }
       return "";
     },
@@ -91,27 +110,19 @@ const fields = [
   {
     id: "sex",
     label: "Sex",
-    step: 1,
     validate: (value) => (value ? "" : "Please select an option."),
   },
   {
     id: "username",
     label: "Username",
-    step: 2,
-    validate: (value) => {
-      const trimmed = value.trim();
-      if (!/^[a-zA-Z0-9._-]{3,24}$/.test(trimmed)) {
-        return "Username must be 3 to 24 characters (letters, numbers, ., _, or -).";
-      }
-      return "";
-    },
+    // Username is required with no character or length restrictions.
+    validate: (value) => (value.trim().length > 0 ? "" : "Please enter your username."),
   },
   {
-    id: "password",
-    label: "Password",
-    step: 2,
-    validate: (value) =>
-      value.length >= 8 ? "" : "Password must be at least 8 characters long.",
+    id: "confirmInfo",
+    label: "Confirmation",
+    validate: (_value, input) =>
+      input.checked ? "" : "Please confirm that your information is accurate.",
   },
 ];
 
@@ -130,90 +141,41 @@ function setFieldError(fieldId, message) {
 
 function validateField(fieldConfig) {
   const input = document.getElementById(fieldConfig.id);
-  const message = fieldConfig.validate(input.value);
+  const message = fieldConfig.validate(input.value, input);
   setFieldError(fieldConfig.id, message);
   return !message;
 }
 
-function validateStep(stepIndex) {
-  const stepFields = fields.filter((f) => f.step === stepIndex);
-  const results = stepFields.map(validateField);
+function validateForm() {
+  const results = fields.map(validateField);
   const valid = results.every(Boolean);
 
   if (!valid) {
-    const firstInvalid = steps[stepIndex].querySelector(".invalid");
+    const firstInvalid = form.querySelector(".invalid");
     if (firstInvalid) firstInvalid.focus();
   }
   return valid;
 }
 
-function showStep(stepIndex) {
-  currentStep = stepIndex;
-  setFormStatus("");
-
-  steps.forEach((stepEl, idx) => {
-    const active = idx === currentStep;
-    stepEl.hidden = !active;
-    stepEl.classList.toggle("active", active);
-  });
-
-  stepDots.forEach((dot, idx) => {
-    dot.classList.toggle("active", idx === currentStep);
-    dot.classList.toggle("completed", idx < currentStep);
-  });
-
-  progressFill.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
-  stepSubtitle.textContent = steps[currentStep].dataset.subtitle;
-
-  prevBtn.hidden = currentStep === 0;
-  nextBtn.hidden = currentStep === steps.length - 1;
-  submitBtn.hidden = currentStep !== steps.length - 1;
-
-  const firstInput = steps[currentStep].querySelector("input, select, textarea");
-  if (firstInput) firstInput.focus();
-}
-
-function bindPasswordToggle(inputEl, buttonEl, labelName) {
-  buttonEl.addEventListener("click", () => {
-    const isHidden = inputEl.type === "password";
-    inputEl.type = isHidden ? "text" : "password";
-    buttonEl.textContent = isHidden ? "Hide" : "Show";
-    buttonEl.setAttribute("aria-label", `${isHidden ? "Hide" : "Show"} ${labelName}`);
-  });
-}
-
-bindPasswordToggle(passwordInput, togglePasswordBtn, "password");
-
 fields.forEach((fieldConfig) => {
   const input = document.getElementById(fieldConfig.id);
-  const eventType = input.tagName === "SELECT" ? "change" : "input";
+  const isDiscrete = input.tagName === "SELECT" || input.type === "checkbox";
+  const eventType = isDiscrete ? "change" : "input";
 
   input.addEventListener("blur", () => validateField(fieldConfig));
   input.addEventListener(eventType, () => {
     setFormStatus("");
-    if (input.classList.contains("invalid") || input.tagName === "SELECT") {
+    if (input.classList.contains("invalid") || isDiscrete) {
       validateField(fieldConfig);
     }
   });
-});
-
-prevBtn.addEventListener("click", () => {
-  if (currentStep > 0) {
-    showStep(currentStep - 1);
-  }
-});
-
-nextBtn.addEventListener("click", () => {
-  if (validateStep(currentStep) && currentStep < steps.length - 1) {
-    showStep(currentStep + 1);
-  }
 });
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   setFormStatus("");
 
-  if (!validateStep(currentStep)) return;
+  if (!validateForm()) return;
 
   const rawPhone = document.getElementById("phone").value.trim();
   const phonePrefix = document.getElementById("phone-prefix")?.value || "";
@@ -223,7 +185,7 @@ form.addEventListener("submit", async (event) => {
 
   const payload = {
     fullName: document.getElementById("fullName").value.trim(),
-    dob: document.getElementById("dob").value,
+    dob: document.getElementById("dob").value.trim(),
     phone: fullPhone,
     email: document.getElementById("email").value.trim(),
     address: document.getElementById("address").value.trim(),
@@ -231,7 +193,6 @@ form.addEventListener("submit", async (event) => {
     age: Number(document.getElementById("age").value),
     sex: document.getElementById("sex").value,
     username: document.getElementById("username").value.trim(),
-    password: passwordInput.value,
   };
 
   submitBtn.disabled = true;
@@ -273,11 +234,10 @@ form.addEventListener("submit", async (event) => {
 
     if (!response.ok) {
       if (data.field) {
-        const targetField = fields.find((f) => f.id === data.field);
-        if (targetField) {
-          showStep(targetField.step);
+        const targetEl = document.getElementById(data.field);
+        if (targetEl) {
           setFieldError(data.field, data.error || "Invalid value.");
-          document.getElementById(data.field).focus();
+          targetEl.focus();
           return;
         }
       }
@@ -285,10 +245,7 @@ form.addEventListener("submit", async (event) => {
       return;
     }
 
-
     form.hidden = true;
-    document.querySelector(".progress").hidden = true;
-    stepSubtitle.textContent = "Submission Complete";
     successPanel.hidden = false;
   } catch {
     setFormStatus("Could not reach the server. Please make sure the backend is running.");
@@ -300,18 +257,12 @@ form.addEventListener("submit", async (event) => {
 
 resetBtn.addEventListener("click", () => {
   form.reset();
-  passwordInput.type = "password";
-  togglePasswordBtn.textContent = "Show";
-  togglePasswordBtn.setAttribute("aria-label", "Show password");
   setFormStatus("");
 
   fields.forEach((fieldConfig) => {
     setFieldError(fieldConfig.id, "");
   });
   successPanel.hidden = true;
-  document.querySelector(".progress").hidden = false;
   form.hidden = false;
-  showStep(0);
+  document.getElementById("fullName").focus();
 });
-
-showStep(0);

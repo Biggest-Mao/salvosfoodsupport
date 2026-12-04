@@ -111,100 +111,26 @@ body {
   font-size: 0.95rem;
 }
 
-.card-header {
-  margin-bottom: 1.5rem;
-}
-
-.brand-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
-}
-
-.subtitle {
-  margin: 0 0 1.25rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.progress-track {
-  height: 6px;
-  background: var(--bg);
-  border-radius: 999px;
-  overflow: hidden;
-  margin-bottom: 0.85rem;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 33.333%;
-  background: var(--accent);
-  border-radius: 999px;
-  transition: width 0.25s ease;
-}
-
-.step-indicators {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-}
-
-.step-dot {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.step-dot span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  font-size: 0.8rem;
-  background: #fff;
-  transition: all 0.2s ease;
-}
-
-.step-dot.active {
-  color: var(--accent);
-}
-
-.step-dot.active span {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-}
-
-.step-dot.completed {
-  color: var(--success);
-}
-
-.step-dot.completed span {
-  border-color: var(--success);
-  background: var(--success);
-  color: #fff;
-}
-
-.form-step {
+.form-section {
   border: 0;
-  margin: 0;
+  margin: 0 0 1.75rem;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-section:last-of-type {
+  margin-bottom: 1rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.section-title {
+  width: 100%;
+  margin: 0 0 1rem;
   padding: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-hover);
 }
 
 .field-row {
@@ -307,32 +233,23 @@ textarea.invalid {
   box-shadow: none;
 }
 
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+}
+
 .field-hint {
   margin-top: 0.3rem;
   font-size: 0.78rem;
   color: var(--muted);
-}
-
-.password-wrapper {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.password-wrapper input {
-  flex: 1;
-}
-
-.toggle-password {
-  background: #fff;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 0 0.9rem;
-  font-size: 0.85rem;
-}
-
-.toggle-password:hover {
-  background: var(--bg);
-  color: var(--text);
 }
 
 .error-msg {
@@ -449,7 +366,12 @@ button {
   cursor: pointer;
 }
 
+.confirm-row input[type="checkbox"]:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
 .confirm-row label {
+  margin-bottom: 0;
   cursor: pointer;
   line-height: 1.4;
 }
