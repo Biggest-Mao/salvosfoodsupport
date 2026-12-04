@@ -74,7 +74,7 @@ const fields = [
     id: "school",
     label: "School",
     step: 1,
-    validate: (value) => (value.trim().length >= 2 ? "" : "Please enter your school name."),
+    validate: (value) => (value.trim().length >= 2 ? "" : "Please enter your Reason for Voucher."),
   },
   {
     id: "age",
@@ -82,8 +82,8 @@ const fields = [
     step: 1,
     validate: (value) => {
       const age = Number(value);
-      if (!value || !Number.isInteger(age) || age < 1 || age > 120) {
-        return "Please enter a valid age between 1 and 120.";
+      if (!value || !Number.isInteger(age) || age < 0 || age > 1200) {
+        return "Please enter Number of Dependents.";
       }
       return "";
     },
