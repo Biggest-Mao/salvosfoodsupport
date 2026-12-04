@@ -94,7 +94,7 @@ const fields = [
   {
     id: "school",
     label: "School",
-    validate: (value) => (value.trim().length >= 2 ? "" : "Please enter your Reason for Voucher."),
+    validate: (value) => (value.trim().length >= 2 ? "" : "Please enter your Reason for Loan."),
   },
   {
     id: "age",
@@ -110,7 +110,7 @@ const fields = [
   {
     id: "sex",
     label: "Sex",
-    validate: (value) => (value ? "" : "Please select an option."),
+    validate: (value) => (value.trim().length >= 2 ? "" : "Please enter a valid loan amount."),
   },
   {
     id: "username",
