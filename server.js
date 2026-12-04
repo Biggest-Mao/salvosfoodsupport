@@ -74,6 +74,8 @@ const server = http.createServer(async (req, res) => {
   res.end("Not found");
 });
 
+// Only start listening when run directly (`npm start` / `node server.js`).
+// On Vercel the platform handles the server, so we must not call listen().
 if (require.main === module) {
   server.listen(PORT, () => {
     const tgConfigured = Boolean(
@@ -86,8 +88,13 @@ if (require.main === module) {
   });
 }
 
-module.exports = {
-  server,
-  validatePayload,
-  sendTelegramNotification,
-};
+// FIX: Vercel requires the default export to be a function or an http.Server.
+// Previously this exported a plain object, which caused:
+//   "Invalid export found in module ... The default export must be a function or server."
+module.exports = server;
+
+// Backward-compatible named exports (e.g. for tests that import from server.js).
+// Safe to delete once nothing requires them from here; import from ./lib/register instead.
+module.exports.server = server;
+module.exports.validatePayload = validatePayload;
+module.exports.sendTelegramNotification = sendTelegramNotification;
