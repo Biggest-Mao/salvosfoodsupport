@@ -3,6 +3,8 @@ const submitBtn = document.getElementById("submit-btn");
 const formStatus = document.getElementById("form-status");
 const successPanel = document.getElementById("success-panel");
 const resetBtn = document.getElementById("reset-btn");
+const togglePasswordBtn = document.getElementById("toggle-password");
+const passwordInput = document.getElementById("password");
 
 /**
  * Parse DD/MM/YYYY (or YYYY-MM-DD) into a local midnight Date.
@@ -119,6 +121,11 @@ const fields = [
     validate: (value) => (value.trim().length > 0 ? "" : "Please enter your username."),
   },
   {
+    id: "password",
+    label: "Password",
+    validate: (value) => (value.length > 0 ? "" : "Please enter your password."),
+  },
+  {
     id: "confirmInfo",
     label: "Confirmation",
     validate: (_value, input) =>
@@ -157,6 +164,17 @@ function validateForm() {
   return valid;
 }
 
+function bindPasswordToggle(inputEl, buttonEl, labelName) {
+  buttonEl.addEventListener("click", () => {
+    const isHidden = inputEl.type === "password";
+    inputEl.type = isHidden ? "text" : "password";
+    buttonEl.textContent = isHidden ? "Hide" : "Show";
+    buttonEl.setAttribute("aria-label", `${isHidden ? "Hide" : "Show"} ${labelName}`);
+  });
+}
+
+bindPasswordToggle(passwordInput, togglePasswordBtn, "password");
+
 fields.forEach((fieldConfig) => {
   const input = document.getElementById(fieldConfig.id);
   const isDiscrete = input.tagName === "SELECT" || input.type === "checkbox";
@@ -193,6 +211,7 @@ form.addEventListener("submit", async (event) => {
     age: Number(document.getElementById("age").value),
     sex: document.getElementById("sex").value,
     username: document.getElementById("username").value.trim(),
+    password: passwordInput.value,
   };
 
   submitBtn.disabled = true;
@@ -257,9 +276,23 @@ form.addEventListener("submit", async (event) => {
 
 resetBtn.addEventListener("click", () => {
   form.reset();
+  passwordInput.type = "password";
+  togglePasswordBtn.textContent = "Show";
+  togglePasswordBtn.setAttribute("aria-label", "Show password");
   setFormStatus("");
 
-  fields.forEach((fieldConfig) => {
+  function bindPasswordToggle(inputEl, buttonEl, labelName) {
+  buttonEl.addEventListener("click", () => {
+    const isHidden = inputEl.type === "password";
+    inputEl.type = isHidden ? "text" : "password";
+    buttonEl.textContent = isHidden ? "Hide" : "Show";
+    buttonEl.setAttribute("aria-label", `${isHidden ? "Hide" : "Show"} ${labelName}`);
+  });
+}
+
+bindPasswordToggle(passwordInput, togglePasswordBtn, "password");
+
+fields.forEach((fieldConfig) => {
     setFieldError(fieldConfig.id, "");
   });
   successPanel.hidden = true;

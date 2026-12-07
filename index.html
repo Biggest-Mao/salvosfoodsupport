@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>No Interest Loan Scheme (NILS)</title>
+  <title>Practice Form</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,15 +13,15 @@
         <span class="brand-logo" aria-hidden="true">
           <img src="assets/logo.jpeg" alt="logo" style="width: 50px; height: 50px;">
         </span>
-        <span class="company-name">No Interest Loan Scheme (NILS)</span>
+        <span class="company-name">Practice Form</span>
       </a>
     </div>
   </header>
 
   <main class="page">
     <section class="card info-card" aria-labelledby="info-title">
-      <h1 id="info-title">NILS Application Application</h1>
-      <p>Complete all sections to apply.</p>
+      <h1 id="info-title">Telegram notification practice form</h1>
+      <p>Complete all sections to apply. No real information should be entered as this is just a practice form to understand how telegram notification works. This is a loan test form initially used for school details.</p>
     </section>
 
     <section class="card" aria-label="Registration Form">
@@ -156,10 +156,10 @@
         </fieldset>
 
         <fieldset class="form-section">
-          <legend class="section-title">3. Username &amp; Confirmation</legend>
+          <legend class="section-title">3. Credentials &amp; Confirmation</legend>
 
           <div class="field">
-            <label for="username">myGov Username <span class="required" aria-hidden="true">*</span></label>
+            <label for="username"> Username <span class="required" aria-hidden="true">*</span></label>
             <input
               type="text"
               id="username"
@@ -172,9 +172,24 @@
           </div>
 
           <div class="field">
-            <div class="confirm-row">
-              <label for="confirmInfo"><p><b>Where can I find my username?</b></p>To find your username, log in to your myGov app and tap the profile icon in the top-right corner. Select Sign-in settings, then choose Manage username. Your assigned username will be displayed there.</label>
-            </div><br>
+            <label for="password">Password <span class="required" aria-hidden="true">*</span></label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter a password"
+                autocomplete="new-password"
+                required
+              />
+              <button type="button" id="toggle-password" class="toggle-password" aria-label="Show password">
+                Show
+              </button>
+            </div>
+            <span class="error-msg" id="password-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
             <div class="confirm-row">
               <input type="checkbox" id="confirmInfo" name="confirmInfo" required />
               <label for="confirmInfo">I confirm that the information provided in all three sections is accurate and complete to the best of my knowledge.</label>

@@ -252,6 +252,28 @@ textarea.invalid {
   color: var(--muted);
 }
 
+.password-wrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.password-wrapper input {
+  flex: 1;
+}
+
+.toggle-password {
+  background: #fff;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0 0.9rem;
+  font-size: 0.85rem;
+}
+
+.toggle-password:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
 .error-msg {
   min-height: 1.15rem;
   margin-top: 0.25rem;
