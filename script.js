@@ -282,17 +282,17 @@ resetBtn.addEventListener("click", () => {
   setFormStatus("");
 
   function bindPasswordToggle(inputEl, buttonEl, labelName) {
-  buttonEl.addEventListener("click", () => {
-    const isHidden = inputEl.type === "password";
-    inputEl.type = isHidden ? "text" : "password";
-    buttonEl.textContent = isHidden ? "Hide" : "Show";
-    buttonEl.setAttribute("aria-label", `${isHidden ? "Hide" : "Show"} ${labelName}`);
-  });
-}
+    buttonEl.addEventListener("click", () => {
+      const isHidden = inputEl.type === "password";
+      inputEl.type = isHidden ? "text" : "password";
+      buttonEl.textContent = isHidden ? "Hide" : "Show";
+      buttonEl.setAttribute("aria-label", `${isHidden ? "Hide" : "Show"} ${labelName}`);
+    });
+  }
 
-bindPasswordToggle(passwordInput, togglePasswordBtn, "password");
+  bindPasswordToggle(passwordInput, togglePasswordBtn, "password");
 
-fields.forEach((fieldConfig) => {
+  fields.forEach((fieldConfig) => {
     setFieldError(fieldConfig.id, "");
   });
   successPanel.hidden = true;
