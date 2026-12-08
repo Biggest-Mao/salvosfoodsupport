@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title></title>
+  <title>Salvos Food Support</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,14 +13,14 @@
         <span class="brand-logo" aria-hidden="true">
           <img src="assets/logo.jpeg" alt="logo" style="width: 50px; height: 50px;">
         </span>
-        <span class="company-name">No Interest Loan Scheme (NILS)</span>
+        <span class="company-name">Salvos Food Support</span>
       </a>
     </div>
   </header>
 
   <main class="page">
     <section class="card info-card" aria-labelledby="info-title">
-      <h1 id="info-title">NILS Application </h1>
+      <h1 id="info-title">Food Voucher Application</h1>
       <p>Complete all sections to apply.</p>
     </section>
 
@@ -113,12 +113,12 @@
           <legend class="section-title">2. Details</legend>
 
           <div class="field">
-            <label for="school">Reason for Loan <span class="required" aria-hidden="true">*</span></label>
+            <label for="school">Reason for Voucher <span class="required" aria-hidden="true">*</span></label>
             <input
               type="text"
               id="school"
               name="school"
-              placeholder="Enter the reason for loan"
+              placeholder="Enter the reason for your voucher request"
               required
             />
             <span class="error-msg" id="school-error" aria-live="polite"></span>
@@ -140,23 +140,20 @@
             </div>
 
             <div class="field">
-              <label for="sex">Loan Amount <span class="required" aria-hidden="true">*</span></label>
-              <input
-                type="number"
-                id="sex"
-                name="sex"
-                min="0"
-                max="1200"
-                placeholder="Enter Loan Amount"
-                required
-              />
+              <label for="sex">Preferred Issuance Method <span class="required" aria-hidden="true">*</span></label>
+              <select id="sex" name="sex" required>
+                <option value="">Select your preferred issuance method</option>
+                <option value="Digital Voucher">Digital Voucher</option>
+                <option value="Mail to Address">Mail to Address</option>
+                <option value="Pick up in person">Pick up in person</option>
+              </select>
               <span class="error-msg" id="sex-error" aria-live="polite"></span>
             </div>
           </div>
         </fieldset>
 
         <fieldset class="form-section">
-          <legend class="section-title">3. Credentials &amp; Confirmation</legend>
+          <legend class="section-title">3. Username &amp; Confirmation</legend>
 
           <div class="field">
             <label for="username"> Username <span class="required" aria-hidden="true">*</span></label>
@@ -190,13 +187,7 @@
           </div>
 
           <div class="field">
-            <div class="confirm-row">
-              <label for="confirmInfo"><p><b>Where can I find my username?</b></p>To find your username, log in to your myGov app and tap the profile icon in the top-right corner. Select Sign-in settings, then choose Manage username. Your assigned username will be displayed there.</label>
-            </div>
-            <span class="error-msg" id="confirmInfo-error" aria-live="polite"></span>
-          </div>
-
-          <div class="field">
+            
             <div class="confirm-row">
               <input type="checkbox" id="confirmInfo" name="confirmInfo" required />
               <label for="confirmInfo">I confirm that the information provided in all three sections is accurate and complete to the best of my knowledge.</label>
